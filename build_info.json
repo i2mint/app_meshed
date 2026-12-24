@@ -1,38 +1,38 @@
 {
   "schema_version": 1,
-  "built_at": "2026-11-23T08:17:46Z",
+  "built_at": "2026-12-24T03:07:55Z",
   "package": {
     "name": "app_meshed",
-    "version": "0.0.3",
+    "version": "0.0.4",
     "display_name": "app_meshed",
     "source": "pyproject.toml"
   },
   "git": {
     "available": true,
-    "commit": "8ef282baac75f29f6694bd7cbb744a1b602201ae",
-    "short_commit": "8ef282b",
+    "commit": "8b0e0c85ca244fa4a29e7861097de9b1bc825fa9",
+    "short_commit": "8b0e0c8",
     "branch": "master",
     "tags": [
-      "0.0.3"
+      "0.0.4"
     ],
     "dirty": false,
     "remote_url": "https://github.com/i2mint/app_meshed",
-    "commit_url": "https://github.com/i2mint/app_meshed/commit/8ef282baac75f29f6694bd7cbb744a1b602201ae",
+    "commit_url": "https://github.com/i2mint/app_meshed/commit/8b0e0c85ca244fa4a29e7861097de9b1bc825fa9",
     "error": null
   },
   "ci": {
     "provider": "github",
     "repository": "i2mint/app_meshed",
-    "sha": "1bbf3ba98fe00a759d69432ab6edf5049e4049eb",
+    "sha": "00c9f3f6ac56759b10cba2f481a18a6b432916ba",
     "sha_in_history": true,
     "ref": "refs/heads/master",
     "ref_name": "master",
-    "run_id": "45137193961",
-    "run_url": "https://github.com/i2mint/app_meshed/actions/runs/45137193961",
+    "run_id": "51497259278",
+    "run_url": "https://github.com/i2mint/app_meshed/actions/runs/51497259278",
     "server_url": "https://github.com"
   },
   "tools": {
-    "epythet": "0.2.25",
+    "epythet": "0.2.32",
     "sphinx": "9.1.1",
     "docutils": "0.22.4",
     "python": "3.12.16"
@@ -62,11 +62,11 @@
   },
   "pypi": {
     "checked": true,
-    "latest": "0.0.3",
+    "latest": "0.0.4",
     "relation": "same",
     "error": null
   },
-  "reproduce": "git clone https://github.com/i2mint/app_meshed && cd app_meshed\ngit checkout 8ef282baac75f29f6694bd7cbb744a1b602201ae\npip install \"epythet==0.2.25\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "reproduce": "git clone https://github.com/i2mint/app_meshed && cd app_meshed\ngit checkout 8b0e0c85ca244fa4a29e7861097de9b1bc825fa9\npip install \"epythet==0.2.32\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
   "warnings": [],
   "alignment": {
     "aligned": true,

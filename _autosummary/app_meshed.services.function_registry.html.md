@@ -98,7 +98,7 @@ List all registered function names.
 * **Returns:**
   List of function names
 
-#### register(name, func, , override=False)
+#### register(name, func, `*`, override=False)
 
 Register a function in the registry.
 
@@ -144,7 +144,7 @@ Get the global function registry instance.
 * **Returns:**
   The global FunctionRegistry
 
-### app_meshed.services.function_registry.register_function(name, func, , override=False)
+### app_meshed.services.function_registry.register_function(name, func, `*`, override=False)
 
 Register a function in the global registry.
 

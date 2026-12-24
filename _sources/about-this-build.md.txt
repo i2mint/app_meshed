@@ -5,7 +5,7 @@ orphan: true
 
 # About this build
 
-This documentation was built on **2026-11-23 08:17 UTC** from commit <a href="https://github.com/i2mint/app_meshed/commit/8ef282baac75f29f6694bd7cbb744a1b602201ae"><code>8ef282b</code></a> on branch <code>master</code>, for **app&#95;meshed 0.0.3** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-24 03:07 UTC** from commit <a href="https://github.com/i2mint/app_meshed/commit/8b0e0c85ca244fa4a29e7861097de9b1bc825fa9"><code>8b0e0c8</code></a> on branch <code>master</code>, for **app&#95;meshed 0.0.4** (from <code>pyproject.toml</code>).
 
 :::{note}
 Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
@@ -15,9 +15,9 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 | | |
 |---|---|
-| Commit | <a href="https://github.com/i2mint/app_meshed/commit/8ef282baac75f29f6694bd7cbb744a1b602201ae"><code>8ef282baac75f29f6694bd7cbb744a1b602201ae</code></a> |
+| Commit | <a href="https://github.com/i2mint/app_meshed/commit/8b0e0c85ca244fa4a29e7861097de9b1bc825fa9"><code>8b0e0c85ca244fa4a29e7861097de9b1bc825fa9</code></a> |
 | Branch | <code>master</code> |
-| Tags at this commit | <code>0.0.3</code> |
+| Tags at this commit | <code>0.0.4</code> |
 | Working tree | clean |
 | Remote | <code>https://github.com/i2mint/app&#95;meshed</code> |
 
@@ -26,15 +26,15 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 | | |
 |---|---|
 | Repository | <code>i2mint/app&#95;meshed</code> |
-| Run | <a href="https://github.com/i2mint/app_meshed/actions/runs/45137193961">45137193961</a> |
+| Run | <a href="https://github.com/i2mint/app_meshed/actions/runs/51497259278">51497259278</a> |
 | Ref | <code>refs/heads/master</code> |
-| Event commit | <code>1bbf3ba98fe00a759d69432ab6edf5049e4049eb</code> (in the history of the built commit) |
+| Event commit | <code>00c9f3f6ac56759b10cba2f481a18a6b432916ba</code> (in the history of the built commit) |
 
 ## Tools
 
 | | |
 |---|---|
-| epythet | 0.2.25 |
+| epythet | 0.2.32 |
 | Sphinx | 9.1.1 |
 | docutils | 0.22.4 |
 | Python | 3.12.16 |
@@ -53,14 +53,14 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 ## Package on PyPI
 
-Latest release: <a href="https://pypi.org/project/app_meshed/0.0.3/">0.0.3</a>, the same as the documented version.
+Latest release: <a href="https://pypi.org/project/app_meshed/0.0.4/">0.0.4</a>, the same as the documented version.
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/i2mint/app_meshed && cd app_meshed
-git checkout 8ef282baac75f29f6694bd7cbb744a1b602201ae
-pip install "epythet==0.2.25"
+git checkout 8b0e0c85ca244fa4a29e7861097de9b1bc825fa9
+pip install "epythet==0.2.32"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 
