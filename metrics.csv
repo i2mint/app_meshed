@@ -1,36 +1,36 @@
 metric,value
 schema_version,1.0
-timestamp,2026-11-23T08:17:12.499167Z
-commit_sha,1bbf3ba98fe00a759d69432ab6edf5049e4049eb
-commit_message,"chore(deps): npm audit fix (lockfile; high 8 -> 0, critical 2 -> 2) (#1)"
+timestamp,2026-12-24T03:07:13.339826Z
+commit_sha,00c9f3f6ac56759b10cba2f481a18a6b432916ba
+commit_message,"Function nodes can be connected, and the page opens in development again (#4)
+
+One input per parameter and one output on each node. A default of None no longer makes a parameter required, and parametrized annotations no longer break a function's schema."
 python_version,3.10
 metrics.umpyre_stats.num_functions,73
 metrics.umpyre_stats.num_classes,10
-metrics.umpyre_stats.total_lines,2221
-metrics.umpyre_stats.empty_lines,479
-metrics.umpyre_stats.comment_lines,81
+metrics.umpyre_stats.total_lines,2222
+metrics.umpyre_stats.empty_lines,480
+metrics.umpyre_stats.comment_lines,82
 metrics.umpyre_stats.docs_lines,517
-metrics.umpyre_stats.function_lines,1278
-metrics.umpyre_stats.empty_lines_ratio,0.21566861773975687
-metrics.umpyre_stats.comment_lines_ratio,0.036470058532192706
-metrics.umpyre_stats.function_lines_ratio,0.5754164790634849
-metrics.umpyre_stats.mean_lines_per_function,17.506849315068493
+metrics.umpyre_stats.function_lines,1279
+metrics.umpyre_stats.empty_lines_ratio,0.21602160216021601
+metrics.umpyre_stats.comment_lines_ratio,0.0369036903690369
+metrics.umpyre_stats.function_lines_ratio,0.5756075607560756
+metrics.umpyre_stats.mean_lines_per_function,17.52054794520548
 metrics.umpyre_stats.files_analyzed,15
-metrics.umpyre_stats.pypi_version,0.0.3
+metrics.umpyre_stats.pypi_version,0.0.4
 metrics.workflow_status.last_run_status,success
-metrics.workflow_status.last_success_timestamp,2026-11-23T08:15:22Z
-metrics.workflow_status.recent_failure_count,5
-metrics.workflow_status.run_url,https://github.com/i2mint/app_meshed/actions/runs/45136898147
+metrics.workflow_status.last_success_timestamp,2026-12-24T03:04:04Z
+metrics.workflow_status.recent_failure_count,0
+metrics.workflow_status.run_url,https://github.com/i2mint/app_meshed/actions/runs/51496755844
 metrics.workflow_status.total_runs_analyzed,10
-metrics.wily.cyclomatic_avg,0.0
-metrics.wily.maintainability_index,0.0
-metrics.wily.total_loc,0
-metrics.wily.files_analyzed,0
-metrics.wily.error,"wily build failed: [31mFailed to setup archiver: 'Dirty repository, make sure you commit/stash files first'[0m
-"
+metrics.wily.cyclomatic_avg,2.437956204379562
+metrics.wily.maintainability_index,75.01926719202129
+metrics.wily.total_loc,3377
+metrics.wily.files_analyzed,24
 metrics.coverage.line_coverage,0.0
 metrics.coverage.branch_coverage,0.0
 metrics.coverage.statements_covered,0
 metrics.coverage.statements_total,0
 metrics.coverage.error,No coverage file found
-collection_duration_seconds,0.8583517074584961
+collection_duration_seconds,0.9170615673065186
