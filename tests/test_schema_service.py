@@ -40,6 +40,17 @@ def test_func_to_schema_with_defaults():
     assert schema["properties"]["c"]["default"] == 1.0
 
 
+def test_a_parameter_that_may_be_left_out_is_not_required():
+    """A default of None is a default, and *args and **kwargs need no value."""
+
+    def func(a: int, b: str = None, *args, c, d=None, **kwargs):
+        pass
+
+    schema = func_to_schema(func)
+    assert schema["required"] == ["a", "c"]
+    assert "default" not in schema["properties"]["b"]
+
+
 def test_func_to_schema_with_title():
     """Test schema generation with custom title."""
 

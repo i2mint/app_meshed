@@ -110,8 +110,13 @@ class SchemaGenerator:
             default = self.get_default_value(param)
             if default is not None:
                 prop_schema["default"] = default
-            else:
-                # No default = required parameter
+
+            # Required: no default at all. ``None`` is a default, and ``*args`` and
+            # ``**kwargs`` may always be left out.
+            if param.default is inspect.Parameter.empty and param.kind not in (
+                inspect.Parameter.VAR_POSITIONAL,
+                inspect.Parameter.VAR_KEYWORD,
+            ):
                 schema["required"].append(param_name)
 
             # Add to properties
