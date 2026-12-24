@@ -5,13 +5,15 @@
 import { useState, useCallback, useMemo } from 'react';
 import {
   ReactFlow,
-  Node,
-  Edge,
+  type Node,
+  type Edge,
   addEdge,
   Background,
   Controls,
+  Handle,
   MiniMap,
-  Connection,
+  Position,
+  type Connection,
   useNodesState,
   useEdgesState,
   Panel,
@@ -22,14 +24,34 @@ import { apiClient } from '../api/client';
 import { Play, Save, FileJson } from 'lucide-react';
 import Form from '@rjsf/core';
 import validator from '@rjsf/validator-ajv8';
-import type { DAGConfig, NodeData } from '../types';
+import type { DAGConfig, FunctionsResponse, NodeData } from '../types';
 
-// Custom node component
+// `*args` and `**kwargs` have no one name for an edge to end on.
+const VARIADIC = ['VAR_POSITIONAL', 'VAR_KEYWORD'];
+
+function parameterNames(functions: FunctionsResponse | undefined, functionName: string): string[] {
+  const parameters = functions?.metadata?.[functionName]?.parameters ?? [];
+  return parameters.filter((p) => !VARIADIC.includes(p.kind)).map((p) => p.name);
+}
+
+/** Whether `to` can be reached from `from` along the edges: an edge back would then close a circle. */
+function reaches(edges: Edge[], from: string, to: string, seen = new Set<string>()): boolean {
+  if (from === to) return true;
+  if (seen.has(from)) return false;
+  seen.add(from);
+  return edges.some((e) => e.source === from && reaches(edges, e.target, to, seen));
+}
+
+// The handles sit in the row of the parameter they belong to, on the node's border.
+const HANDLE_STYLE = { width: '12px', height: '12px', background: '#3b82f6' };
+const NODE_PADDING = '20px';
+
+// Custom node component: one input per parameter on the left, the result on the right
 function FunctionNode({ data }: { data: NodeData }) {
   return (
     <div
       style={{
-        padding: '10px 20px',
+        padding: `10px ${NODE_PADDING}`,
         borderRadius: '8px',
         border: '2px solid #3b82f6',
         background: 'white',
@@ -38,6 +60,19 @@ function FunctionNode({ data }: { data: NodeData }) {
     >
       <div style={{ fontWeight: 'bold', marginBottom: '4px' }}>{data.label}</div>
       <div style={{ fontSize: '12px', color: '#6b7280' }}>{data.functionName}</div>
+      {data.parameters?.map((name) => (
+        <div key={name} style={{ position: 'relative', fontSize: '12px', lineHeight: '24px' }}>
+          <Handle
+            type="target"
+            position={Position.Left}
+            id={name}
+            title={name}
+            style={{ ...HANDLE_STYLE, left: `-${NODE_PADDING}` }}
+          />
+          {name}
+        </div>
+      ))}
+      <Handle type="source" position={Position.Right} title="result" style={HANDLE_STYLE} />
     </div>
   );
 }
@@ -47,8 +82,8 @@ const nodeTypes = {
 };
 
 export function MeshMaker() {
-  const [nodes, setNodes, onNodesChange] = useNodesState([]);
-  const [edges, setEdges, onEdgesChange] = useEdgesState([]);
+  const [nodes, setNodes, onNodesChange] = useNodesState<Node>([]);
+  const [edges, setEdges, onEdgesChange] = useEdgesState<Edge>([]);
   const [selectedNode, setSelectedNode] = useState<Node | null>(null);
   const [dagName, setDagName] = useState('my_dag');
   const [executionInputs, setExecutionInputs] = useState<string>('{}');
@@ -77,7 +112,14 @@ export function MeshMaker() {
   });
 
   const onConnect = useCallback(
-    (params: Connection) => setEdges((eds) => addEdge(params, eds)),
+    (params: Connection) =>
+      // An input holds one value: a new edge takes the place of the one that ended there.
+      setEdges((eds) =>
+        addEdge(
+          params,
+          eds.filter((e) => e.target !== params.target || e.targetHandle !== params.targetHandle)
+        )
+      ),
     [setEdges]
   );
 
@@ -93,6 +135,7 @@ export function MeshMaker() {
       data: {
         label: functionName,
         functionName,
+        parameters: parameterNames(functionsData, functionName),
         inputs: {},
       },
     };
@@ -191,6 +234,7 @@ export function MeshMaker() {
           onNodesChange={onNodesChange}
           onEdgesChange={onEdgesChange}
           onConnect={onConnect}
+          isValidConnection={({ source, target }) => !reaches(edges, target, source)}
           onNodeClick={onNodeClick}
           nodeTypes={nodeTypes}
           fitView

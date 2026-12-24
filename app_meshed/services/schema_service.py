@@ -8,7 +8,7 @@ This module provides schema generation from:
 Schemas are used to generate forms in the frontend (RJSF).
 """
 
-from typing import Any, Callable, Dict, Optional, get_type_hints
+from typing import Any, Callable, Dict, Optional, get_origin, get_type_hints
 import inspect
 
 try:
@@ -50,13 +50,9 @@ class SchemaGenerator:
             type(None): "null",
         }
 
-        # Handle typing module types
-        if hasattr(py_type, "__origin__"):
-            origin = py_type.__origin__
-            if origin in (list, List):
-                return "array"
-            elif origin in (dict, Dict):
-                return "object"
+        # ``List[int]`` and ``list[int]`` both have ``list`` as their origin
+        if get_origin(py_type) in (list, dict):
+            py_type = get_origin(py_type)
 
         return type_mapping.get(py_type, "string")
 
@@ -110,8 +106,13 @@ class SchemaGenerator:
             default = self.get_default_value(param)
             if default is not None:
                 prop_schema["default"] = default
-            else:
-                # No default = required parameter
+
+            # Required: no default at all. ``None`` is a default, and ``*args`` and
+            # ``**kwargs`` may always be left out.
+            if param.default is inspect.Parameter.empty and param.kind not in (
+                inspect.Parameter.VAR_POSITIONAL,
+                inspect.Parameter.VAR_KEYWORD,
+            ):
                 schema["required"].append(param_name)
 
             # Add to properties
