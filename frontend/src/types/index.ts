@@ -133,6 +133,8 @@ export interface MultiChannelSliceResponse {
 export interface NodeData {
   label: string;
   functionName: string;
+  /** The names an edge can end on, one per parameter. */
+  parameters?: string[];
   inputs?: Record<string, any>;
   schema?: any;
 }
