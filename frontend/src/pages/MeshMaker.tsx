@@ -34,6 +34,14 @@ function parameterNames(functions: FunctionsResponse | undefined, functionName: 
   return parameters.filter((p) => !VARIADIC.includes(p.kind)).map((p) => p.name);
 }
 
+/** Whether `to` can be reached from `from` along the edges: an edge back would then close a circle. */
+function reaches(edges: Edge[], from: string, to: string, seen = new Set<string>()): boolean {
+  if (from === to) return true;
+  if (seen.has(from)) return false;
+  seen.add(from);
+  return edges.some((e) => e.source === from && reaches(edges, e.target, to, seen));
+}
+
 // The handles sit in the row of the parameter they belong to, on the node's border.
 const HANDLE_STYLE = { width: '12px', height: '12px', background: '#3b82f6' };
 const NODE_PADDING = '20px';
@@ -226,7 +234,7 @@ export function MeshMaker() {
           onNodesChange={onNodesChange}
           onEdgesChange={onEdgesChange}
           onConnect={onConnect}
-          isValidConnection={({ source, target }) => source !== target}
+          isValidConnection={({ source, target }) => !reaches(edges, target, source)}
           onNodeClick={onNodeClick}
           nodeTypes={nodeTypes}
           fitView

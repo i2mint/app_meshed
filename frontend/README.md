@@ -122,6 +122,7 @@ frontend/
 ├── e2e/
 │   ├── store-browser.spec.ts    # Store Browser tests
 │   ├── mesh-maker.spec.ts       # Mesh Maker tests
+│   ├── mesh-maker-connect.spec.ts # Connecting nodes (needs no backend)
 │   ├── stream-viewer.spec.ts    # Stream Viewer tests
 │   └── app-integration.spec.ts  # Integration tests
 │

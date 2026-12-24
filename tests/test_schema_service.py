@@ -1,5 +1,7 @@
 """Tests for schema generation service."""
 
+from typing import Dict, List, Optional
+
 import pytest
 from app_meshed.services.schema_service import func_to_schema, object_to_schema
 
@@ -38,6 +40,15 @@ def test_func_to_schema_with_defaults():
     assert "c" not in schema["required"]
     assert schema["properties"]["b"]["default"] == "default"
     assert schema["properties"]["c"]["default"] == 1.0
+
+
+def test_parametrized_annotations():
+    def func(a: List[int], b: list[int], c: Dict[str, int], d: Optional[int] = None):
+        pass
+
+    properties = func_to_schema(func)["properties"]
+    assert [properties[k]["type"] for k in "abc"] == ["array", "array", "object"]
+    assert "d" in properties
 
 
 def test_a_parameter_that_may_be_left_out_is_not_required():

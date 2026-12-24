@@ -8,7 +8,7 @@ This module provides schema generation from:
 Schemas are used to generate forms in the frontend (RJSF).
 """
 
-from typing import Any, Callable, Dict, Optional, get_type_hints
+from typing import Any, Callable, Dict, Optional, get_origin, get_type_hints
 import inspect
 
 try:
@@ -50,13 +50,9 @@ class SchemaGenerator:
             type(None): "null",
         }
 
-        # Handle typing module types
-        if hasattr(py_type, "__origin__"):
-            origin = py_type.__origin__
-            if origin in (list, List):
-                return "array"
-            elif origin in (dict, Dict):
-                return "object"
+        # ``List[int]`` and ``list[int]`` both have ``list`` as their origin
+        if get_origin(py_type) in (list, dict):
+            py_type = get_origin(py_type)
 
         return type_mapping.get(py_type, "string")
 

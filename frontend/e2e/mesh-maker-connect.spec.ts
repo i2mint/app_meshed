@@ -64,6 +64,7 @@ test('an edge is saved with the parameter it ends on; a second one there takes i
   const input = (name: string, of = 'scale') => node(page, of).locator(`.react-flow__handle.target[data-handleid="${name}"]`);
   await drag(page, result, input('factor'));
   await drag(page, result, input('a', 'add')); // a node cannot feed itself
+  await drag(page, node(page, 'scale').locator('.react-flow__handle.source'), input('b', 'add')); // nor through another
   await drag(page, result, input('factor'));
   await expect(page.locator('.react-flow__edge')).toHaveCount(1);
   const { nodes, edges } = await save();
